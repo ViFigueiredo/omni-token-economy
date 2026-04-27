@@ -56,5 +56,46 @@ class CompactSecretOptions(TypedDict):
     whitelist: list[str]
 
 
+RateLimitBudget = Literal["low", "medium", "high"]
+
+
+class RateLimitGuardSignals(TypedDict, total=False):
+    last_error_code: int
+    retry_after_seconds: int
+    quota_low: bool
+    requires_external_fanout: bool
+
+
+class RateLimitGuardOptions(TypedDict, total=False):
+    telemetry: bool
+    low_max_external_calls: int
+    medium_max_external_calls: int
+    high_max_external_calls: int
+    high_allow_one_if_indispensable: bool
+    emergency_turns: int
+    low_compress_options: CompressContextOptions
+    medium_compress_options: CompressContextOptions
+    high_compress_options: CompressContextOptions
+    emergency_compress_options: CompressContextOptions
+
+
+@dataclass
+class RateLimitGuardState:
+    consecutive_429: int = 0
+    emergency_turns_left: int = 0
+
+
+@dataclass
+class RateLimitGuardDecision(Generic[T]):
+    items: list[T]
+    budget: RateLimitBudget
+    compressed: bool
+    emergency_mode: bool
+    external_calls_allowed: int
+    reason: str
+    state: RateLimitGuardState
+    metrics: Telemetry | None = None
+
+
 _ = field
 _ = Any

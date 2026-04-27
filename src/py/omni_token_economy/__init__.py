@@ -8,6 +8,7 @@ from .compact import (
     compact_secrets,
     compress_context,
 )
+from .rate_limit_guard_adapter import rate_limit_guard_adapter
 from .estimate import byte_length, estimate_object_tokens, estimate_tokens
 from .redundancy import detect_redundancy, is_redundant
 from .timestamps import compact_timestamp
@@ -16,6 +17,11 @@ from .types import (
     CompactSecretOptions,
     CompressContextOptions,
     CompressContextResult,
+    RateLimitBudget,
+    RateLimitGuardDecision,
+    RateLimitGuardOptions,
+    RateLimitGuardSignals,
+    RateLimitGuardState,
     Telemetry,
     TimestampPrecision,
 )
@@ -27,6 +33,11 @@ __all__ = [
     "CompactSecretOptions",
     "CompressContextOptions",
     "CompressContextResult",
+    "RateLimitBudget",
+    "RateLimitGuardDecision",
+    "RateLimitGuardOptions",
+    "RateLimitGuardSignals",
+    "RateLimitGuardState",
     "Telemetry",
     "TimestampPrecision",
     "byte_length",
@@ -41,4 +52,5 @@ __all__ = [
     "estimate_object_tokens",
     "estimate_tokens",
     "is_redundant",
+    "rate_limit_guard_adapter",
 ]
